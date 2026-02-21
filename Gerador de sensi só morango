@@ -1,0 +1,60 @@
+index.html
+<script>
+function gerarSensi() {
+  let modelo = document.getElementById("modelo").value.toLowerCase();
+  let loading = document.getElementById("loading");
+  let resultado = document.getElementById("resultado");
+
+  resultado.style.opacity = 0;
+  resultado.innerHTML = "";
+  loading.style.display = "block";
+
+  setTimeout(function() {
+    loading.style.display = "none";
+
+    function random(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    let geral, redDot, mira2x, mira4x, awm, olhar;
+
+    if (modelo.includes("moto") || modelo.includes("fraco")) {
+      geral = random(130, 180);
+      redDot = random(140, 190);
+      mira2x = random(120, 170);
+      mira4x = random(110, 160);
+      awm = random(90, 140);
+      olhar = random(120, 180);
+    } 
+    else if (modelo.includes("samsung") || modelo.includes("xiaomi")) {
+      geral = random(150, 200);
+      redDot = random(160, 210);
+      mira2x = random(140, 190);
+      mira4x = random(130, 180);
+      awm = random(110, 160);
+      olhar = random(150, 200);
+    } 
+    else {
+      geral = random(120, 200);
+      redDot = random(130, 210);
+      mira2x = random(110, 190);
+      mira4x = random(100, 170);
+      awm = random(80, 150);
+      olhar = random(120, 200);
+    }
+
+    resultado.innerHTML =
+      "🔥 SENSI INSANA GERADA 🔥<br><br>" +
+      "Geral: " + geral + "<br>" +
+      "Red Dot: " + redDot + "<br>" +
+      "Mira 2x: " + mira2x + "<br>" +
+      "Mira 4x: " + mira4x + "<br>" +
+      "AWM: " + awm + "<br>" +
+      "Olhar Livre: " + olhar;
+
+    resultado.style.opacity = 1;
+
+  }, 2500);
+}
+</script>
+</html>
